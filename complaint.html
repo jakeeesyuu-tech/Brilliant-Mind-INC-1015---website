@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="website icon" type="png" href="1015.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+	<title>Complaint Form — 1015 Brilliant Minds</title>
+	<style>
+		/* Reuse core theme from index for consistent header/footer */
+		:root{
+			--accent: rgb(200,8,21);
+			--accent-strong: rgb(165,7,18);
+			--page-bg: #ececec; /* updated to match provided light-gray */
+			--text: #1f1f1f;
+			font-family: "Outfit", system-ui, sans-serif;
+		}
+
+		*{box-sizing:border-box}
+		html{scroll-behavior:smooth}
+		body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--page-bg);color:var(--text)}
+		.page-shell{flex:1;display:flex;flex-direction:column;min-height:100vh}
+		.content-wrap{flex:1;display:flex;flex-direction:column}
+		.page{width:min(1120px,calc(100% - 32px));margin:0 auto;padding-bottom:80px}
+		header{min-height:80px;padding:0 18px;display:flex;justify-content:center;color:#fff;background:var(--accent);box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+		/* site header (not fixed) */
+		.site-header{position:static;width:100%;background:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+		.site-header .page{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+		.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+		.brand-logo{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.18)}
+		nav{display:flex;gap:18px;align-items:center}
+		nav a{position:relative;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;transition:color .2s ease}
+		nav a::after{content:'';position:absolute;left:50%;bottom:4px;width:0;height:3px;background:#ffd758;border-radius:999px;transition:width .25s ease,left .25s ease}
+		nav a:hover::after, nav a:focus-visible::after{left:10%;width:calc(80%)}
+		nav a:hover, nav a:focus-visible{color:#fff}
+
+
+		/* Complaint form layout */
+		.container{
+			width:min(920px,calc(100% - 32px));margin:34px auto;padding:34px;border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(21,21,21,0.08);
+		}
+
+		.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+		.field{display:flex;flex-direction:column;gap:8px}
+		label{font-weight:600;color:#4b4b4b;font-size:0.95rem}
+		input[type="text"],input[type="email"],input[type="date"],select,textarea{padding:12px 14px;border-radius:10px;border:1px solid rgba(41,25,14,0.12);font-size:1rem}
+		textarea{min-height:140px;resize:vertical}
+		.full{grid-column:1/-1}
+		.small{width:100%}
+
+		.secondary-row{display:flex;gap:12px}
+
+		.controls{display:flex;gap:12px;align-items:center;margin-top:18px}
+		.btn{padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+		.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 28px rgba(200,8,21,0.22);transition:transform .18s ease}
+		.btn-primary:hover{transform:translateY(-3px);background:var(--accent-strong)}
+		.btn-ghost{background:#f3f4f6;border:1px solid #d6d6d6}
+
+		.note{font-size:0.9rem;color:#666;margin-top:8px}
+
+		/* hover and reveal animations */
+		.card-reveal,
+		.scroll-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+		.card-reveal.active,
+		.scroll-reveal.active{opacity:1;transform:none}
+
+		footer{width:100%;margin-top:42px;padding:28px 0;background:var(--accent);color:#fff}
+		.footer-inner{width:min(1120px,calc(100% - 32px));margin:0 auto;display:flex;justify-content:space-between;gap:20px}
+		.footer-inner a{color:#fff;text-decoration:none}
+
+		/* responsive */
+		@media (max-width:800px){.form-grid{grid-template-columns:1fr}.page{padding:0 12px}.container{padding:18px}}
+	</style>
+</head>
+<body>
+	<div class="page-shell" style="background:var(--page-bg);padding-bottom:30px;">
+		<header class="site-header scroll-reveal">
+			<div class="page">
+				<a class="brand">
+					<span class="brand-logo"><img src="1015.png" alt="logo" style="height:30px"></span>
+					<div>
+						<div style="font-weight:800;">1015 Brilliant Minds Inc.</div>
+						<div style="font-size:0.82rem;color:rgba(255,255,255,0.9)">Manpower Corporation</div>
+					</div>
+				</a>
+				<nav>
+					<a href="index.html#about">About</a>
+					<a href="index.html#services">Services</a>
+					<a href="index.html#deployment">Deployment</a>
+					<a href="index.html#contact">Contact</a>
+				</nav>
+			</div>
+		</header>
+		<div class="content-wrap">
+			<div class="page" style="padding-top:8px">
+
+			<main>
+			<div class="container card-reveal scroll-reveal" id="complaintCard">
+				<h2 style="margin:0 0 8px">Complaint Form</h2>
+				<p class="note">Submit your complaint. All fields marked with * are required.</p>
+
+				<form id="complaintForm">
+					<div class="form-grid" style="margin-top:18px">
+						<div class="field full">
+							<label>Foreign Recruitment Agency *</label>
+							<input type="text" name="agency" required placeholder="Agency name" />
+						</div>
+
+						<div class="field full">
+							<label>OFW's Full Name *</label>
+							<input type="text" name="ofw_name" required placeholder="Full name" />
+						</div>
+
+						<div class="field">
+							<label>Gender *</label>
+							<select name="gender" required>
+								<option value="">Select</option>
+								<option>Male</option>
+								<option>Female</option>
+								<option>Other</option>
+							</select>
+						</div>
+
+						<div class="field">
+							<label>Birthdate *</label>
+							<input type="date" name="birthdate" required />
+						</div>
+
+						<div class="field full">
+							<label>Occupation *</label>
+							<input type="text" name="occupation" placeholder="Occupation" required />
+						</div>
+
+						<div class="field">
+							<label>Nation ID *</label>
+							<input type="text" name="nation_id" placeholder="National ID" />
+						</div>
+
+						<div class="field">
+							<label>Passport No. *</label>
+							<input type="text" name="passport" placeholder="Passport no." />
+						</div>
+
+						<div class="field full">
+							<label>E-mail *</label>
+							<input type="email" name="email" placeholder="you@example.com" />
+						</div>
+
+						<div class="field full">
+							<label>Contact Person *</label>
+							<input type="text" name="contact_person" placeholder="Contact person" />
+						</div>
+
+						<div class="field">
+							<label>Primary Contact *</label>
+							<input type="text" name="primary_contact" placeholder="Phone or mobile" />
+						</div>
+
+						<div class="field">
+							<label>Secondary Contact</label>
+							<input type="text" name="secondary_contact" placeholder="Optional" />
+						</div>
+
+						<div class="field full">
+							<label>Address Abroad *</label>
+							<textarea name="address_abroad" placeholder="Address abroad"></textarea>
+							<button type="button" class="btn btn-ghost" style="margin-top:8px;width:140px">Use my location</button>
+						</div>
+
+						<div class="field full">
+							<label>Complaint * <span style="font-weight:400;color:#888">(max 10,000 characters)</span></label>
+							<textarea id="complaintText" name="complaint" maxlength="10000" required></textarea>
+							<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+								<div class="note">Image Evidences (optional, max 3 files: JPEG, PNG, GIF, WebP; 5MB each)</div>
+								<div class="note" id="charCount">0 / 10,000 characters</div>
+							</div>
+						</div>
+
+						<div class="field">
+							<label>Image Evidence</label>
+							<input id="images" name="images" type="file" accept="image/*" multiple />
+						</div>
+
+						<div class="field" style="align-self:end">
+							<label>&nbsp;</label>
+							<div class="controls">
+								<button type="submit" class="btn btn-primary">Submit Complaint</button>
+								<button type="reset" class="btn btn-ghost">Cancel</button>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</main>
+		</div>
+	</div>
+		<footer class="scroll-reveal">
+			<div class="footer-inner">
+				<div>
+					<a class="brand" href="index.html"><span class="brand-logo"><img src="1015.png" alt="logo" style="height:30px"></span></a>
+					<div style="margin-top:8px">1015 Brilliant Minds Inc. — Manpower Corporation</div>
+					<div style="margin-top:10px;font-size:0.95rem;max-width:560px;line-height:1.6;color:rgba(255,255,255,0.9);">DMW-licensed recruitment assistance and applicant guidance for overseas opportunities.</div>
+					<div style="margin:12px auto 0;max-width:560px;font-size:0.9rem;color:rgba(255,255,255,0.78);text-align:center;">© 2026 1015 Brilliant Mind Inc. Manpower Services, Inc. All rights reserved.</div>
+				</div>
+				<div style="text-align:right">
+					<div>Unit 202 and 203 (2F) DLR BUILDING NO.1337 A . MABINI Street, Ermita, Philippines, 1000</div>
+					<div style="margin-top:6px"><a href="mailto:brilliantmindsinc1015@gmail.com">brilliantmindsinc1015@gmail.com</a></div>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	<script>
+		// simple reveal animation
+		document.addEventListener('DOMContentLoaded', () => {
+			const card = document.getElementById('complaintCard');
+			setTimeout(() => card.classList.add('active'), 120);
+
+			const complaint = document.getElementById('complaintText');
+			const charCount = document.getElementById('charCount');
+			if (complaint) {
+				const update = () => charCount.textContent = `${complaint.value.length} / 10,000 characters`;
+				complaint.addEventListener('input', update);
+				update();
+			}
+
+			const form = document.getElementById('complaintForm');
+			if (form) {
+				form.addEventListener('submit', (e) => {
+					e.preventDefault();
+					const data = new FormData(form);
+					alert('Complaint submitted — thank you.');
+					form.reset();
+					if (complaint) update();
+				});
+			}
+
+			const revealTargets = document.querySelectorAll('.scroll-reveal');
+			if (revealTargets.length) {
+				const observer = new IntersectionObserver(
+					(entries, obs) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('active');
+								obs.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			}
+		});
+	</script>
+</body>
+</html>
+
